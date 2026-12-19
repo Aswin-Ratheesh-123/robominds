@@ -659,25 +659,62 @@ textarea {
     font-size: 10px;
   }
   .menu {
-    display: block;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .menu.is-open {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
   }
   .links {
     display: none;
-    position: absolute;
+    position: fixed;
     top: 74px;
     left: 0;
     right: 0;
-    background: white;
-    padding: 22px;
+    bottom: 0;
+    height: calc(100dvh - 74px);
+    z-index: 30;
+    background: linear-gradient(180deg, #0a1828 0%, #0e243a 100%);
+    color: #fff;
+    padding: 28px 24px 36px;
     flex-direction: column;
     align-items: stretch;
-    border-bottom: 1px solid var(--line);
+    justify-content: flex-start;
+    gap: 0;
+    overflow-y: auto;
   }
   .links.open {
     display: flex;
+    animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .links a {
-    font-size: 15px;
+  .links a:not(.btn) {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 18px 4px;
+    border-bottom: 1px solid #ffffff1a;
+    color: #e6f0f8;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+  .links a:not(.btn):hover {
+    color: #70e2ec;
+    padding-left: 10px;
+  }
+  .links .btn {
+    margin-top: auto;
+    padding: 16px 21px;
+    font-size: 16px;
+    width: 100%;
   }
   .hero-grid,
   .split {
