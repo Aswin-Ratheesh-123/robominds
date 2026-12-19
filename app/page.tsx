@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { ContactForm } from "./components/ContactForm";
+import { TechnologyExplorer } from "./components/TechnologyExplorer";
 
 export default function HomePage() {
   return (
@@ -209,6 +212,167 @@ export default function HomePage() {
         </div>
       </section>
 
+      <TechnologyExplorer />
+
+      <section className="section light" id="solutions">
+        <div className="wrap split">
+          <div>
+            <div className="eyebrow">Engineering solutions</div>
+            <h2>
+              From concept to
+              <br />
+              working prototype.
+            </h2>
+            <p>
+              Our proposed engineering focus connects electronics, software and automation to
+              address practical challenges in education, industry and everyday life.
+            </p>
+            <div className="feature-list">
+              <div className="feature">
+                <b>01</b>
+                <div>
+                  <strong>Smart systems &amp; IoT</strong>
+                  <p>Remote sensing, connected devices and monitoring applications.</p>
+                </div>
+              </div>
+              <div className="feature">
+                <b>02</b>
+                <div>
+                  <strong>Automation &amp; robotics</strong>
+                  <p>Motion control, intelligent prototypes and process automation concepts.</p>
+                </div>
+              </div>
+              <div className="feature">
+                <b>03</b>
+                <div>
+                  <strong>Electronics development</strong>
+                  <p>Embedded hardware, board design and testing workflows.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="eyebrow">Development workflow</div>
+            <div className="step">
+              <strong>01</strong>
+              <div>
+                <h3>Discover</h3>
+                <p>Understand the problem and define requirements.</p>
+              </div>
+            </div>
+            <div className="step">
+              <strong>02</strong>
+              <div>
+                <h3>Design</h3>
+                <p>Plan architecture, circuits and system logic.</p>
+              </div>
+            </div>
+            <div className="step">
+              <strong>03</strong>
+              <div>
+                <h3>Prototype</h3>
+                <p>Integrate hardware and software components.</p>
+              </div>
+            </div>
+            <div className="step">
+              <strong>04</strong>
+              <div>
+                <h3>Validate</h3>
+                <p>Test, refine and document the system.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="academy">
+        <div className="wrap split">
+          <div>
+            <div className="eyebrow">Robominds academy</div>
+            <h2>
+              Build skills.
+              <br />
+              Build real things.
+            </h2>
+            <p>
+              Explore proposed practical internships for Diploma, Polytechnic and B.Tech students in
+              Electronics &amp; Communication, Robotics, Electrical and allied engineering
+              disciplines.
+            </p>
+            <div className="feature-list">
+              <div className="feature">
+                <b>✓</b>
+                <div>
+                  <strong>Project-based learning</strong>
+                  <p>Technical fundamentals, guided activities and applied projects.</p>
+                </div>
+              </div>
+              <div className="feature">
+                <b>✓</b>
+                <div>
+                  <strong>Engineering documentation</strong>
+                  <p>Practice preparing project reports and technical records.</p>
+                </div>
+              </div>
+              <div className="feature">
+                <b>✓</b>
+                <div>
+                  <strong>College collaboration</strong>
+                  <p>Enquire about customized internships and workshops.</p>
+                </div>
+              </div>
+            </div>
+            <div className="actions" style={{ marginTop: 26 }}>
+              <Link className="btn" href="/contact?interest=Student+internship">
+                Enquire for Internship →
+              </Link>
+              <Link
+                href="/contact?interest=College+partnership"
+                className="textlink"
+                style={{ alignSelf: "center", margin: 0 }}
+              >
+                Partner with us ↗
+              </Link>
+            </div>
+          </div>
+
+          <div className="panel">
+            <div className="eyebrow">Proposed learning pathways</div>
+            <h3>Choose your technical direction</h3>
+            <p>Four focused pathways for students and aspiring engineers.</p>
+            <div className="step">
+              <strong>01</strong>
+              <div>
+                <h3>IoT &amp; Embedded Systems</h3>
+                <p>Microcontrollers, sensors and connected applications.</p>
+              </div>
+            </div>
+            <div className="step">
+              <strong>02</strong>
+              <div>
+                <h3>Robotics &amp; Automation</h3>
+                <p>Robot mechanisms, controllers and automation.</p>
+              </div>
+            </div>
+            <div className="step">
+              <strong>03</strong>
+              <div>
+                <h3>Communication &amp; Networking</h3>
+                <p>Protocols, wireless systems and network fundamentals.</p>
+              </div>
+            </div>
+            <div className="step">
+              <strong>04</strong>
+              <div>
+                <h3>PCB Design &amp; Technology</h3>
+                <p>Schematics, layout and circuit testing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="section light" id="projects">
         <div className="wrap">
           <div className="section-head">
@@ -246,6 +410,59 @@ export default function HomePage() {
               </p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section className="section about" id="about">
+        <div className="wrap split">
+          <div>
+            <div className="eyebrow">About Robominds</div>
+            <h2>
+              Curiosity meets
+              <br />
+              engineering.
+            </h2>
+          </div>
+          <div>
+            <p>
+              Robominds is a technology initiative focused on robotics, electronics and connected
+              systems. Our aim is to bring engineering concepts closer to practical applications and
+              create opportunities for students to explore emerging technologies.
+            </p>
+            <p>
+              <strong>Our vision:</strong> To help shape a future where intelligent technology
+              solves meaningful real-world problems.
+            </p>
+            <p>
+              <strong>Our mission:</strong> To encourage practical engineering, experimentation and
+              continuous learning.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section contact" id="contact">
+        <div className="wrap split">
+          <div>
+            <div className="eyebrow">Let&apos;s connect</div>
+            <h2>
+              Have an idea?
+              <br />
+              Let&apos;s build it.
+            </h2>
+            <p>
+              Explore technical projects, student internships, workshops or academic collaboration
+              with Robominds.
+            </p>
+            <p style={{ fontSize: 14, marginTop: 25 }}>
+              Website prototype: official contact information and enquiry delivery will be added
+              before launch.
+            </p>
+          </div>
+
+          <Suspense fallback={null}>
+            <ContactForm />
+          </Suspense>
         </div>
       </section>
     </>
